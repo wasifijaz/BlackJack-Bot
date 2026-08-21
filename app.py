@@ -84,6 +84,16 @@ def login(user, password):
         print("Login Failed")
         return "Login Failed" 
 
+@app.route('/LLL/<user>/<password>', methods=['GET'])
+def login_local(user, password):
+    print(f"Login Success ({user})")
+    return "Login Success"
+
+@app.route('/LLL/<user>/<password>/<licensekey>', methods=['GET'])
+def signup_local(user, password, licensekey):
+    print(f"Signup Successful ({user}, key={licensekey})")
+    return "Signup Successful"
+
 @app.route('/test')
 def test():
     return 'Hi'
@@ -119,11 +129,12 @@ def play():
         return 'Invalid file type'
 
     img = file.read()
-    with open('/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png', 'wb') as f:
+    path = os.getcwd().replace("\\", "/")
+    with open(f'{path}/screenshotImages/image.png', 'wb') as f:
         f.write(img)
     # print('I am Here!')
     # Load the image
-    img = Image.open("/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png")
+    img = Image.open(f'{path}/screenshotImages/image.png')
     img = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)  
     # print("Image Read!")
     #reszie image
@@ -213,7 +224,7 @@ def play():
             userScore = scenario2
     else:
         userScore = userCard1 + userCard2
-    os.remove('/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png')
+    os.remove(f'{path}/screenshotImages/image.png')
     if userScore == 21:
         print('Hurrah')
         return "Huurah! BlackJack..."
