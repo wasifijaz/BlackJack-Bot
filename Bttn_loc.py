@@ -1,6 +1,6 @@
 import numpy as np
 import cv2
-from paddleocr import PaddleOCR
+import os
 # import pyautogui as pg
 import time
 
@@ -68,23 +68,24 @@ def loc(location, abs_pos):
 
 def btn_loc(nextMove,img):
     img2 = img.copy()
+    path = os.getcwd().replace("\\", "/")
     if nextMove == 'Hit':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Hit.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Hit.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"
     if nextMove == 'Stand':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Stand.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Stand.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"
     if nextMove == 'Double':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Double.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Double.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"
     if nextMove == 'Split':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Split.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Split.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"
     if nextMove == 'Refuse':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Refuse.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Refuse.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"   
     if nextMove == 'Accept':
-        template = cv2.imread('/home/ubuntu/API/Blackjack-Bot-jun-1-23/Buttons/Accept.png', cv2.IMREAD_GRAYSCALE)
+        template = cv2.imread(f'{path}/Buttons/Accept.png', cv2.IMREAD_GRAYSCALE)
         assert template is not None, "file could not be read, check with os.path.exists()"
     w, h = template.shape[::-1]
     method = eval('cv2.TM_CCOEFF_NORMED')

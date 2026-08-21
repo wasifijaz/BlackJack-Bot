@@ -28,9 +28,17 @@ logging.basicConfig(filename='error.log', level=logging.DEBUG)
 
 app = Flask(__name__)
 
+_ocr_instance = None
+
+def get_ocr():
+    global _ocr_instance
+    if _ocr_instance is None:
+        _ocr_instance = PaddleOCR(use_angle_cls=True)
+    return _ocr_instance
+
 def processImage(cropped_img):
   # Initialize the OCR reader
-  ocr = PaddleOCR(use_angle_cls=True)
+  ocr = get_ocr()
     
   # gray
 #   gray = cv2.cvtColor(cropped_img, cv2.COLOR_BGR2GRAY)
@@ -58,10 +66,18 @@ def processImage(cropped_img):
     # print(result2)
   except Exception as e:
     print("Error reading value")
-  
-#   print(result2)
-  
-  if len(result2[-1]) > 0:
+    result2 = None
+
+  if result2 is not None:
+    image_sharp = cv2.resize(image_sharp, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
+    try:
+      result2 = ocr.ocr(image_sharp, det=True, rec=True, cls=True)
+    except Exception as e:
+      print("Error reading value")
+      result2 = None
+
+  if (result2 is not None and result2[-1] is not None
+          and len(result2[-1]) > 0):
     result2 = result2[-1][0][-1][0].split(".")
     return result2[0]
   else:

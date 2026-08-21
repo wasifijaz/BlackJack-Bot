@@ -1,9 +1,9 @@
-[2026-08-21 11:42:52,385] [    INFO] _internal.py:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+[2026-08-21 12:20:16,521] [    INFO] _internal.py:97 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
  * Running on http://127.0.0.1:5000
-[2026-08-21 11:42:52,385] [    INFO] _internal.py:97 - [33mPress CTRL+C to quit[0m
-[2026-08-21 11:42:54,020] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:42:54] "GET /LLL/demo/1234/KEY-XYZ HTTP/1.1" 200 -
-[2026-08-21 11:42:54,040] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:42:54] "GET /LLL/demo/1234 HTTP/1.1" 200 -
-[2026-08-21 11:43:53,260] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:43:53] "GET /LLL/demo/1234/KEY-XYZ HTTP/1.1" 200 -
-[2026-08-21 11:43:53,285] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:43:53] "GET /LLL/demo/1234 HTTP/1.1" 200 -
-[2026-08-21 11:45:51,355] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:45:51] "GET /LLL/Dinel/1234/1234 HTTP/1.1" 200 -
-[2026-08-21 11:46:04,980] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 11:46:04] "GET /LLL/Dinel/1234%0D%0A1234%0D%0A123%0D%0A1234 HTTP/1.1" 200 -
+[2026-08-21 12:20:16,521] [    INFO] _internal.py:97 - [33mPress CTRL+C to quit[0m
+[2026-08-21 12:21:00,529] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:21:00] "POST /BlackJackBot HTTP/1.1" 200 -
+[2026-08-21 12:21:01,091] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:21:01] "POST /BlackJackBot HTTP/1.1" 200 -
+[2026-08-21 12:21:01,648] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:21:01] "POST /BlackJackBot HTTP/1.1" 200 -
+[2026-08-21 12:24:26,343] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:24:26] "POST /BlackJackBot HTTP/1.1" 200 -
+[2026-08-21 12:30:55,368] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:30:55] "POST /BlackJackBot HTTP/1.1" 200 -
+[2026-08-21 12:31:20,511] [    INFO] _internal.py:97 - 127.0.0.1 - - [21/Aug/2026 12:31:20] "POST /BlackJackBot HTTP/1.1" 200 -
