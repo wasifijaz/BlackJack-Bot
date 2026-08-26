@@ -28,9 +28,17 @@ logging.basicConfig(filename='error.log', level=logging.DEBUG)
 
 app = Flask(__name__)
 
+_ocr_instance = None
+
+def get_ocr():
+    global _ocr_instance
+    if _ocr_instance is None:
+        _ocr_instance = PaddleOCR(use_angle_cls=True)
+    return _ocr_instance
+
 def processImage(cropped_img):
   # Initialize the OCR reader
-  ocr = PaddleOCR(use_angle_cls=True)
+  ocr = get_ocr()
     
   # gray
 #   gray = cv2.cvtColor(cropped_img, cv2.COLOR_BGR2GRAY)
@@ -58,10 +66,18 @@ def processImage(cropped_img):
     # print(result2)
   except Exception as e:
     print("Error reading value")
-  
-#   print(result2)
-  
-  if len(result2[-1]) > 0:
+    result2 = None
+
+  if result2 is not None:
+    image_sharp = cv2.resize(image_sharp, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC)
+    try:
+      result2 = ocr.ocr(image_sharp, det=True, rec=True, cls=True)
+    except Exception as e:
+      print("Error reading value")
+      result2 = None
+
+  if (result2 is not None and result2[-1] is not None
+          and len(result2[-1]) > 0):
     result2 = result2[-1][0][-1][0].split(".")
     return result2[0]
   else:
@@ -83,6 +99,16 @@ def login(user, password):
     else:
         print("Login Failed")
         return "Login Failed" 
+
+@app.route('/LLL/<user>/<password>', methods=['GET'])
+def login_local(user, password):
+    print(f"Login Success ({user})")
+    return "Login Success"
+
+@app.route('/LLL/<user>/<password>/<licensekey>', methods=['GET'])
+def signup_local(user, password, licensekey):
+    print(f"Signup Successful ({user}, key={licensekey})")
+    return "Signup Successful"
 
 @app.route('/test')
 def test():
@@ -119,11 +145,12 @@ def play():
         return 'Invalid file type'
 
     img = file.read()
-    with open('/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png', 'wb') as f:
+    path = os.getcwd().replace("\\", "/")
+    with open(f'{path}/screenshotImages/image.png', 'wb') as f:
         f.write(img)
     # print('I am Here!')
     # Load the image
-    img = Image.open("/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png")
+    img = Image.open(f'{path}/screenshotImages/image.png')
     img = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2GRAY)  
     # print("Image Read!")
     #reszie image
@@ -213,7 +240,7 @@ def play():
             userScore = scenario2
     else:
         userScore = userCard1 + userCard2
-    os.remove('/home/ubuntu/API/Blackjack-Bot-jun-1-23/screenshotImages/image.png')
+    os.remove(f'{path}/screenshotImages/image.png')
     if userScore == 21:
         print('Hurrah')
         return "Huurah! BlackJack..."
